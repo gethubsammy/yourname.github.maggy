@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Forever Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Poppins,sans-serif;
+    overflow-x:hidden;
+    background:#0f0f15;
+    color:white;
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url("photo1.jpg") center/cover;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+}
+
+.hero h1{
+    font-size:4rem;
+    font-family:'Dancing Script',cursive;
+    animation:fadeIn 2s ease;
+}
+
+.hero p{
+    font-size:1.3rem;
+    margin-top:10px;
+}
+
+.btn{
+    margin-top:25px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#ff4d88;
+    color:white;
+    cursor:pointer;
+    font-size:1rem;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+/* HEARTS */
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+}
+
+.heart{
+    position:absolute;
+    bottom:-30px;
+    color:#ff4d88;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* SECTIONS */
+
+section{
+    padding:80px 20px;
+    text-align:center;
+}
+
+h2{
+    font-size:2.5rem;
+    margin-bottom:20px;
+}
+
+/* COUNTDOWN */
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.box{
+    background:#1d1d28;
+    padding:20px;
+    border-radius:20px;
+    min-width:90px;
+}
+
+.box span{
+    font-size:2rem;
+    font-weight:bold;
+}
+
+/* LOVE LETTER */
+
+.letter{
+    max-width:800px;
+    margin:auto;
+    background:#1d1d28;
+    padding:30px;
+    border-radius:25px;
+    line-height:1.9;
+}
+
+/* PHOTOS */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:20px;
+    transition:.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* LOVE NOTES */
+
+.notes{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.note{
+    width:220px;
+    height:220px;
+    perspective:1000px;
+}
+
+.note-inner{
+    width:100%;
+    height:100%;
+    position:relative;
+    transition:1s;
+    transform-style:preserve-3d;
+}
+
+.note:hover .note-inner{
+    transform:rotateY(180deg);
+}
+
+.front,.back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.front{
+    background:#ff4d88;
+}
+
+.back{
+    background:#1d1d28;
+    transform:rotateY(180deg);
+}
+
+/* GIFT BOX */
+
+.gift-box{
+    font-size:120px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.gift-box:hover{
+    transform:scale(1.1);
+}
+
+#giftMessage{
+    display:none;
+    margin-top:20px;
+    font-size:1.4rem;
+}
+
+/* FIREWORKS */
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.8rem;
+}
+
+h2{
+    font-size:2rem;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="our-song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hearts" id="hearts"></div>
+
+<section class="hero">
+    <h1>To My Beautiful Love ❤️</h1>
+    <p>Every heartbeat tells your story.</p>
+    <a href="#countdown">
+        <button class="btn">Begin The Surprise ✨</button>
+    </a>
+</section>
+
+<section id="countdown">
+    <h2>Our Special Day Countdown ⏳</h2>
+
+    <div class="countdown">
+        <div class="box"><span id="days">0</span><br>Days</div>
+        <div class="box"><span id="hours">0</span><br>Hours</div>
+        <div class="box"><span id="mins">0</span><br>Minutes</div>
+        <div class="box"><span id="secs">0</span><br>Seconds</div>
+    </div>
+</section>
+
+<section>
+    <h2>My Love Letter 💌</h2>
+
+    <div class="letter">
+        Dear My Love,
+
+        Thank you for every smile,
+        every hug,
+        every memory,
+        and every dream we've shared.
+
+        You are my favorite chapter,
+        my favorite song,
+        and my favorite place to be.
+
+        I love you endlessly ❤️
+
+        Forever Yours.
+    </div>
+</section>
+
+<section>
+    <h2>Our Memories 📸</h2>
+
+    <div class="gallery">
+        <img src="hope1.jpg">
+         <img src="hope2.jpg">
+          <img src="hope3.jpg">
+           <img src="hope4.jpg">
+            <img src="hope5.jpg">
+             <img src="hope6.jpg">
+              <img src="hope7.jpg">
+               <img src="hope8.jpg">
+    </div>
+</section>
+
+<section>
+    <h2>Hidden Love Notes ❤️</h2>
+
+    <div class="notes">
+
+        <div class="note">
+            <div class="note-inner">
+                <div class="front">hope1 ❤️</div>
+                <div class="back">You are my greatest blessing.</div>
+            </div>
+        </div>
+
+        <div class="note">
+            <div class="note-inner">
+                <div class="front">maggy ❤️</div>
+                <div class="back">Every day with you is magical.</div>
+            </div>
+        </div>
+
+        <div class="note">
+            <div class="note-inner">
+                <div class="front">missy_sei❤️</div>
+                <div class="back">I choose you forever.</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>Your Gift 🎁</h2>
+
+    <div class="gift-box" onclick="openGift()">
+        🎁
+    </div>
+
+    <div id="giftMessage">
+        ❤️ Happy Birthday My Love ❤️
+        <br><br>
+       Happy Birthday, My Love ❤️
+
+Today is a celebration of the most beautiful person in my life. You are not only my wife but also my best friend, my greatest blessing, and the reason behind so many of my smiles.
+
+Thank you for filling my days with love, laughter, and happiness. Your kindness, strength, and beautiful heart inspire me every day. I am grateful for every moment we share and for the wonderful memories we continue to create together.
+
+On your special day, I pray that God blesses you with good health, endless joy, success, and all the happiness your heart can hold. May your dreams come true, and may our love continue to grow stronger with each passing year.
+
+I love you more than words can express, and I look forward to spending many more birthdays by your side.
+
+Happy Birthday, my queen! 🎂🎉❤️
+
+Forever yours,
+Your Loving Husband ❤️
+
+    </div>
+</section>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+
+/* HEARTS */
+
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*25+15+"px";
+heart.style.animationDuration=Math.random()*6+4+"s";
+document.getElementById("hearts").appendChild(heart);
+
+setTimeout(()=>heart.remove(),10000);
+
+},300);
+
+/* COUNTDOWN */
+
+const target=new Date("December 31, 2026 00:00:00");
+
+setInterval(()=>{
+
+const now=new Date();
+const diff=target-now;
+
+document.getElementById("days").innerText=Math.floor(diff/36/60/60/24);
+document.getElementById("hours").innerText=Math.floor(diff/1000/60/60)%24;
+document.getElementById("mins").innerText=Math.floor(diff/1000/60)%60;
+document.getElementById("secs").innerText=Math.floor(diff/1000)%60;
+
+},1000);
+
+/* GIFT */
+
+function openGift(){
+
+document.getElementById("giftMessage").style.display="block";
+
+launchFireworks();
+
+}
+
+/* SIMPLE FIREWORKS */
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function launchFireworks(){
+
+for(let i=0;i<100;i++){
+
+setTimeout(()=>{
+
+ctx.beginPath();
+ctx.arc(
+Math.random()*canvas.width,
+Math.random()*canvas.height,
+Math.random()*5+2,
+0,
+Math.PI*2
+);
+
+ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+ctx.fill();
+
+},i*20);
+
+}
+
+setTimeout(()=>{
+ctx.clearRect(0,0,canvas.width,canvas.height);
+},4000);
+
+}
+
+</script>
+
+</body>
+</html>
